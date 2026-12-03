@@ -156,7 +156,7 @@ const keywords: string[] = [
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta-sans",
-  weight: ["700", "800"],
+  weight: "variable",
 });
 
 const manrope = Manrope({
