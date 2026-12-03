@@ -9,7 +9,7 @@ export const navLinks = [
   { href: "/#partnership", label: "Solutions" },
   { href: "/#pricing", label: "Services" },
   { href: "/#solutions", label: "Case Studies" },
-  { href: "/calculator", label: "Calculator" },
+  { href: "/calculator", label: "Pricings" },
 ] as const;
 
 export const businessWhatsApp = "https://wa.me/923105939786";
