@@ -12,7 +12,7 @@ export const navLinks = [
   { href: "/calculator", label: "Calculator" },
 ] as const;
 
-export const businessWhatsApp = "https://wa.me/923283696394";
+export const businessWhatsApp = "https://wa.me/923105939786";
 
 export const goalMetrics = [
   {
