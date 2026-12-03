@@ -1,0 +1,83 @@
+.calc :is(button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid #c3f400;
+  outline-offset: 2px;
+}
+
+.calc-row {
+  position: relative;
+  background: #1c1b1b;
+  border: 1px solid rgb(68 73 51 / 30%);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.calc-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: rgb(68 73 51 / 30%);
+  pointer-events: none;
+}
+
+.calc-row:hover { border-color: rgb(195 244 0 / 35%); }
+.calc-row[data-selected="true"] {
+  border-color: rgb(195 244 0 / 50%);
+  box-shadow: 0 0 18px rgb(195 244 0 / 5%);
+}
+.calc-row[data-selected="true"]::before { background: #c3f400; }
+
+.calc [type="checkbox"] {
+  appearance: none;
+  border: 1px solid #444933;
+  background-color: #131313;
+}
+.calc [type="checkbox"]:checked {
+  background-color: #c3f400;
+  border-color: #c3f400;
+  background-image: none;
+}
+.calc [type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  margin: 3px auto;
+  width: 6px;
+  height: 10px;
+  border: solid #161f00;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.calc-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 4px;
+  background: #c3f400;
+  color: #161f00;
+  padding: 15px 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.calc-action:hover { background: #aad600; }
+.calc-action:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.calc dialog {
+  width: min(100vw, 448px);
+  max-width: 100vw;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overscroll-behavior: contain;
+  color: #e5e2e1;
+}
+.calc dialog::backdrop { background: rgb(14 14 14 / 80%); backdrop-filter: blur(6px); }
+.calc :is(dd, .calc-price) { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.calc .calc-totals { container-type: inline-size; }
+@container (max-width: 290px) {
+  .calc .calc-total { align-items: flex-start; flex-direction: column; }
+}
+@media (min-width: 1024px) { .calc dialog { width: min(100%, 512px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .calc-row, .calc-action { transition: border-color 300ms, background-color 300ms, box-shadow 300ms; }
+}

@@ -23,8 +23,8 @@ export function TargetedSectors() {
           </h2>
         </div>
         <p className="max-w-md font-body-lg text-on-surface-variant">
-          We deploy industry-specific growth algorithms designed for
-          high-ticket, premium service providers.
+          We tailor our growth algorithms to each industry, focusing on
+          premium service providers.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export function TargetedSectors() {
         >
           <img
             src={sectorImages.clinics}
-            alt="A high-end modern private medical clinic reception area."
+            alt="Reception area in a modern private medical clinic."
             className="absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-luminosity transition-opacity duration-500 group-hover:opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/80 to-transparent" />
@@ -51,7 +51,7 @@ export function TargetedSectors() {
               </h3>
             </div>
             <p className="max-w-md translate-y-4 font-body-sm text-on-surface-variant opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              Patient acquisition systems focusing on high-LTV procedures and
+              Patient acquisition systems focused on procedures with high lifetime value and
               premium care services.
             </p>
           </div>
@@ -113,7 +113,7 @@ export function TargetedSectors() {
         >
           <img
             src={sectorImages.restaurants}
-            alt="A dark, moody, ultra-luxurious modern restaurant interior."
+            alt="A dark, moody, luxurious modern restaurant interior."
             className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity transition-opacity duration-500 group-hover:opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent" />
@@ -143,7 +143,7 @@ export function TargetedSectors() {
                 Real Estate Developers
               </h3>
               <p className="mt-1 font-body-sm text-on-surface-variant">
-                High-ticket lead generation for premium properties.
+                Lead generation for high value properties.
               </p>
             </div>
           </div>

@@ -6,14 +6,14 @@ import "./globals.css";
 const siteUrl = "https://www.novasyncservices.online";
 const siteName = "Nova Sync Services";
 const defaultTitle =
-  "Nova Sync Services | Multi-Sector Marketing Agency";
+  "Nova Sync Services | Multi Sector Marketing Agency";
 const defaultDescription =
-  "Nova Sync Services is a multi-sector marketing agency helping clinics, gyms, restaurants, real estate, salons, education, wedding venues, and service brands grow locally and worldwide with ads, SEO, websites, branding, and automation.";
+  "Nova Sync Services is a multi sector marketing agency helping clinics, gyms, restaurants, real estate, salons, education, wedding venues, and service brands grow locally and worldwide with ads, SEO, websites, branding, and automation.";
 const shareDescription =
-  "Performance ads, websites, SEO, and automation for multi-sector growth.";
+  "Performance ads, websites, SEO, and automation for multi sector growth.";
 const shareImagePath = "/og-image-share.jpg";
 const shareImageAlt =
-  "Nova Sync homepage preview with marketing systems for multi-sector growth.";
+  "Nova Sync homepage preview with marketing systems for multi sector growth.";
 const googleAnalyticsId = "G-91GYL6RMV0";
 
 // Google Search Console setup:
@@ -36,7 +36,7 @@ const organizationSchema = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+92-328-3696394",
+      telephone: "+923283696394",
       contactType: "customer service",
       areaServed: "Worldwide",
       availableLanguage: ["en"],
@@ -62,7 +62,7 @@ const localBusinessSchema = {
   image: `${siteUrl}/og-image.png`,
   description: defaultDescription,
   email: "novasyncs.services@gmail.com",
-  telephone: "+92-328-3696394",
+  telephone: "+923283696394",
   areaServed: "Worldwide",
   serviceType: [
     "Digital Marketing",
@@ -162,7 +162,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
-  weight: ["400", "500", "600"],
+  weight: "variable",
 });
 
 export const metadata: Metadata = {
@@ -249,7 +249,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="beforeInteractive">
           {`window.dataLayer = window.dataLayer || [];

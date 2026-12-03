@@ -6,10 +6,13 @@ export const heroImage = {
 export const showPricing = process.env.NEXT_PUBLIC_SHOW_PRICING === "true";
 
 export const navLinks = [
-  { href: "#partnership", label: "Solutions" },
-  { href: "#pricing", label: "Services" },
-  { href: "#solutions", label: "Case Studies" },
+  { href: "/#partnership", label: "Solutions" },
+  { href: "/#pricing", label: "Services" },
+  { href: "/#solutions", label: "Case Studies" },
+  { href: "/calculator", label: "Calculator" },
 ] as const;
+
+export const businessWhatsApp = "https://wa.me/923283696394";
 
 export const goalMetrics = [
   {
@@ -57,9 +60,9 @@ export const plans: Plan[] = [
   },
   {
     name: "Professional Plan",
-    subtitle: "The elite choice for high-volume salons.",
+    subtitle: "The elite choice for busy salons.",
     price: "$510 /mo",
-    badge: "Most Popular - 30% Off",
+    badge: "Most Popular (30% Off)",
     featured: true,
     emphasis: "strong" as const,
     features: [
@@ -67,26 +70,26 @@ export const plans: Plan[] = [
       "Before/After portfolio gallery",
       "Local SEO",
       "JazzCash/EasyPaisa deposit integration",
-      "Churn alerts (40 days-visit notification)",
+      "Churn alerts (40 days since the last visit)",
       "FB/Insta ad integration",
-      "Real-time booking system",
+      "Booking system with real time updates",
     ],
     footerNote: "Loyalty points system included",
   },
   {
     name: "Enterprise Plan",
-    subtitle: "Multi-location custom ecosystems.",
+    subtitle: "Custom ecosystems for multiple locations.",
     price: "$900 /mo",
     badge: "30% OFF",
     featured: false,
     emphasis: "muted" as const,
     features: [
-      "Branded Website + real-time booking system",
+      "Branded Website + booking system with real time updates",
       "JazzCash/EasyPaisa deposit integration",
       "FB/Insta ad integration",
-      "Multi-location SEO",
+      "SEO for multiple locations",
       "Full branch syncing + staff dashboard",
-      "Inventory tracking (low-stock alerts)",
+      "Inventory tracking (low stock alerts)",
       "Automated WhatsApp blasts",
       "Full technical guarantee",
     ],
@@ -114,7 +117,7 @@ export const testimonials: Testimonial[] = [
     name: "Mike Chen",
     company: "Sharp Cuts Barbershop",
     quote:
-      "The automated loyalty system and SMS reminders have significantly reduced our no-shows. It's like having an extra manager.",
+      "The automated loyalty system and SMS reminders have significantly reduced our no shows. It's like having an extra manager.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuB1RvZB_Ttn2CakKrU1XvThlYcL8fqmqyVkaNs8QWdNj1O6NpAzjtKiFuai1n_YMCF0zuRJHeoTSsInlgN9kr76p4zO71lQGKfrWTm981XPER7bpVdZ1CrpkPurY461bexq5VjyUn2rGHnBM9Nko1gTcLXb2kIqvJ5NK_Z9MV0Q-6R50WMpvsxX81Ffk3Zj2zUtV3fXcEeYYx-I2AVQ1HTwJKZctVF5FoJxbkfgUUnHGAdbEHc9MTTmEmtBrgT4RZWDqh1SlKZ_IlVb",
     featured: true,

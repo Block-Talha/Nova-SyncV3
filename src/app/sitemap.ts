@@ -9,6 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: "https://www.novasyncservices.online/calculator",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: "https://www.novasyncservices.online/#pricing",
       lastModified: new Date(),
       changeFrequency: "monthly",

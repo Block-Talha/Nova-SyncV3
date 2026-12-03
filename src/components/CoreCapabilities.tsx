@@ -28,7 +28,7 @@ export function CoreCapabilities() {
             </h3>
             <p className="font-body-sm text-on-surface-variant">
               We map out aggressive, quantifiable growth targets. No vanity
-              metrics, only revenue-driven KPIs plotted on a ruthless timeline.
+              metrics, only KPIs tied to revenue plotted on a ruthless timeline.
             </p>
           </div>
 
@@ -53,8 +53,8 @@ export function CoreCapabilities() {
               Precision Marketing
             </h3>
             <p className="font-body-sm text-on-surface-variant">
-              Deploying laser-targeted campaigns utilizing advanced
-              psychographics and AI-driven media buying for maximum market
+              Deploying precisely targeted campaigns using advanced
+              psychographics and media buying powered by AI for maximum market
               penetration.
             </p>
           </div>

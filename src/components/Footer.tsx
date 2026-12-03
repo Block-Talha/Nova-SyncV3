@@ -106,19 +106,19 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <span className="mb-2 font-bold text-white">Navigation</span>
             <Link
-              href="#pricing"
+              href="/#partnership"
               className="block text-lime-400 transition-all duration-200 hover:translate-x-1 hover:text-white"
             >
               Solutions
             </Link>
             <Link
-              href="#team"
+              href="/#solutions"
               className="block text-zinc-500 transition-all duration-200 hover:translate-x-1 hover:text-white"
             >
               Case Studies
             </Link>
             <Link
-              href="#solutions"
+              href="/#pricing"
               className="block text-zinc-500 transition-all duration-200 hover:translate-x-1 hover:text-white"
             >
               Services
@@ -134,7 +134,7 @@ export function Footer() {
               Privacy
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               className="block text-zinc-500 transition-all duration-200 hover:translate-x-1 hover:text-white"
             >
               Contact

@@ -1,75 +1,8 @@
-"use client";
+import Link from "next/link";
+import { categories, type Category } from "@/lib/service-catalog";
+import { MaterialIcon } from "./MaterialIcon";
 
-import { useState } from "react";
-import { DemoContactPopup } from "@/components/DemoContactPopup";
-
-type ServiceCard = {
-  number: string;
-  title: string;
-  icon: string;
-  features: string[];
-};
-
-const services: ServiceCard[] = [
-  {
-    number: "01",
-    title: "Advertising & Marketing",
-    icon: "campaign",
-    features: [
-      "META (Facebook, Instagram) Ads",
-      "Google Ads",
-      "TikTok Ads",
-      "Social Media Management",
-      "Influencer Marketing",
-      "Email Marketing Campaign",
-      "Facebook & Instagram paid campaigns",
-      "TikTok paid advertising campaigns",
-      "Content creation, posting & growth",
-      "Local influencer outreach & coordination",
-    ],
-  },
-  {
-    number: "02",
-    title: "Website & Online Presence",
-    icon: "language",
-    features: [
-      "Website Design & Development",
-      "Microsite / Landing Page",
-      "SEO (Search Engine Optimization)",
-      "Google Business Profile Setup",
-      "Website Maintenance",
-      "Custom business website build",
-      "Single-page booking / promo site",
-      "On-page & local SEO optimization",
-      "Google Maps & local listing management",
-      "Monthly updates, hosting & support",
-    ],
-  },
-  {
-    number: "04",
-    title: "Branding & Creative",
-    icon: "branding_watermark",
-    features: [
-      "Logo & Brand Identity Design",
-      "Graphic Design (Posts & Creatives)",
-      "Photography / Videography Coordination",
-      "Promotional Video / Reel Editing",
-    ],
-  },
-];
-
-const featuredService: ServiceCard = {
-  number: "03",
-  title: "WhatsApp & Automation",
-  icon: "forum",
-  features: [
-    "WhatsApp Business Setup",
-    "WhatsApp Automation & Chatbot",
-    "WhatsApp Broadcast Campaigns",
-    "CRM Integration",
-    "Profile, catalog & initial configuration",
-  ],
-};
+const [advertising, website, whatsapp, creative, operations] = categories;
 
 function CheckItem({ label }: { label: string }) {
   return (
@@ -82,7 +15,7 @@ function CheckItem({ label }: { label: string }) {
   );
 }
 
-function StandardServiceCard({ service }: { service: ServiceCard }) {
+function StandardServiceCard({ service, number, icon }: { service: Category; number: string; icon: string }) {
   return (
     <div className="group relative overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-fixed/30 hover:shadow-[0_0_20px_rgba(195,244,0,0.05)] sm:p-8">
       <div className="absolute left-0 top-0 h-full w-1 bg-outline-variant/20 transition-colors duration-300 group-hover:bg-primary-fixed" />
@@ -91,16 +24,16 @@ function StandardServiceCard({ service }: { service: ServiceCard }) {
           className="material-symbols-outlined text-4xl text-on-surface transition-colors group-hover:text-primary-container"
           style={{ fontVariationSettings: "'FILL' 1" }}
         >
-          {service.icon}
+          {icon}
         </span>
         <span className="font-label-xs text-outline-variant group-hover:text-primary-container/50">
-          {service.number}
+          {number}
         </span>
       </div>
       <h3 className="mb-4 font-title-md text-on-surface">{service.title}</h3>
       <ul className="space-y-3 font-body-sm text-on-surface-variant">
-        {service.features.map((feature) => (
-          <CheckItem key={feature} label={feature} />
+        {service.services.map((item) => (
+          <CheckItem key={item.id} label={item.name} />
         ))}
       </ul>
     </div>
@@ -108,10 +41,7 @@ function StandardServiceCard({ service }: { service: ServiceCard }) {
 }
 
 export function Services() {
-  const [isDemoPopupOpen, setIsDemoPopupOpen] = useState(false);
-
   return (
-    <>
       <section
         id="pricing"
         className="relative mx-auto max-w-container-max border-t border-outline-variant/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-gutter lg:py-section-padding"
@@ -126,14 +56,13 @@ export function Services() {
             Growth Services
           </h2>
           <p className="mx-auto mt-4 max-w-2xl font-body-lg text-on-surface-variant">
-            Comprehensive digital domination tools engineered for premium
-            brands.
+            Explore our services, then open the calculator to see prices and build your estimate.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          <StandardServiceCard service={services[0]} />
-          <StandardServiceCard service={services[1]} />
+          <StandardServiceCard service={advertising} number="01" icon="campaign" />
+          <StandardServiceCard service={website} number="02" icon="language" />
 
           <div className="group relative overflow-hidden rounded-xl border-2 border-primary-fixed bg-surface-container-low p-6 transition-all duration-300 hover:shadow-[0_0_30px_rgba(195,244,0,0.1)] sm:p-8 md:-translate-y-4">
             <div className="absolute right-0 top-0 rounded-bl-lg bg-primary-container px-3 py-1 font-label-xs font-bold text-on-primary-container">
@@ -145,23 +74,23 @@ export function Services() {
                 className="material-symbols-outlined text-4xl text-primary-container"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
-                {featuredService.icon}
+                forum
               </span>
               <span className="font-label-xs text-primary-container/50">
-                {featuredService.number}
+                03
               </span>
             </div>
             <h3 className="mb-4 font-title-md text-on-surface">
-              {featuredService.title}
+              {whatsapp.title}
             </h3>
             <ul className="space-y-3 font-body-sm text-on-surface-variant">
-              {featuredService.features.map((feature) => (
-                <CheckItem key={feature} label={feature} />
+              {whatsapp.services.map((item) => (
+                <CheckItem key={item.id} label={item.name} />
               ))}
             </ul>
           </div>
 
-          <StandardServiceCard service={services[2]} />
+          <StandardServiceCard service={creative} number="04" icon="branding_watermark" />
 
           <div className="group relative overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-fixed/30 hover:shadow-[0_0_20px_rgba(195,244,0,0.05)] sm:p-8 lg:col-span-2">
             <div className="absolute left-0 top-0 h-full w-1 bg-outline-variant/20 transition-colors duration-300 group-hover:bg-primary-fixed" />
@@ -179,34 +108,32 @@ export function Services() {
                   </span>
                 </div>
                 <h3 className="mb-4 font-title-md text-on-surface">
-                  Business Operations & Tech
+                  {operations.title}
                 </h3>
                 <p className="mb-6 font-body-sm text-on-surface-variant">
-                  Seamless integration of marketing front-ends with operational
-                  back-ends for zero-friction scaling.
+                  Booking systems, loyalty programs, payment integrations, and performance reporting.
                 </p>
               </div>
               <div className="w-full flex-1 rounded-lg border border-outline-variant/10 bg-surface-dim p-5 sm:p-6">
                 <ul className="grid grid-cols-1 gap-x-4 gap-y-3 font-body-sm text-on-surface-variant sm:grid-cols-2">
-                  {[
-                    "Online Booking System Setup",
-                    "Loyalty Program Design",
-                    "JazzCash / EasyPaisa Integration",
-                    "Monthly Performance Reporting",
-                  ].map((feature) => (
-                    <CheckItem key={feature} label={feature} />
+                  {operations.services.map((item) => (
+                    <CheckItem key={item.id} label={item.name} />
                   ))}
                 </ul>
               </div>
             </div>
           </div>
         </div>
+        <div className="relative mt-5 flex items-center sm:mt-6 sm:gap-5 sm:before:h-px sm:before:flex-1 sm:before:bg-outline-variant/50 lg:mt-8">
+          <Link
+            id="service-pricings"
+            href="/calculator"
+            className="group inline-flex min-h-12 w-full scroll-mt-28 items-center justify-between gap-6 rounded-lg border border-primary-fixed/45 bg-surface-container px-5 py-3 font-headline text-sm font-bold text-primary-fixed shadow-[0_0_14px_rgba(195,244,0,0.10)] hover:border-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-fixed motion-safe:transition-colors sm:w-64 lg:w-[calc((100%-4rem)/3)]"
+          >
+            Pricings
+            <MaterialIcon name="arrow_forward" className="text-lg motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
+          </Link>
+        </div>
       </section>
-
-      <DemoContactPopup
-        isOpen={isDemoPopupOpen}
-        onClose={() => setIsDemoPopupOpen(false)}
-      />
-    </>
   );
 }

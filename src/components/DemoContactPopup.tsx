@@ -1,5 +1,7 @@
 "use client";
 
+import { businessWhatsApp } from "@/lib/site-content";
+
 type DemoContactPopupProps = {
   isOpen: boolean;
   onClose: () => void;
@@ -40,7 +42,7 @@ export function DemoContactPopup({ isOpen, onClose }: DemoContactPopupProps) {
              Phone Call
           </a>
           <a
-            href="https://wa.me/923283696394"
+            href={businessWhatsApp}
             target="_blank"
             rel="noreferrer"
             className="block rounded-xl border border-outline-variant/30 px-4 py-3 text-center font-headline text-sm font-bold text-white transition-all hover:bg-white hover:text-black"
