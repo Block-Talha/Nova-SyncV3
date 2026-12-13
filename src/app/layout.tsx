@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
+import { IntroBootstrap } from "@/components/NovaSyncIntro";
 import { organizationId, siteName, siteUrl } from "@/lib/seo";
 import { businessEmail, businessPhone } from "@/lib/site-content";
 import "./globals.css";
@@ -96,6 +97,9 @@ export default function RootLayout({
       lang="en"
       className={`dark ${plusJakartaSans.variable} ${manrope.variable}`}
     >
+      <head>
+        <IntroBootstrap />
+      </head>
       <body className="min-h-screen bg-background font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
