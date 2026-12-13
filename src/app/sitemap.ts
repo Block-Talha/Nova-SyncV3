@@ -1,41 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
+import { servicePages } from "@/lib/service-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://www.novasyncservices.online",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: "https://www.novasyncservices.online/calculator",
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: "https://www.novasyncservices.online/#pricing",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: "https://www.novasyncservices.online/#solutions",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: "https://www.novasyncservices.online/#team",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.novasyncservices.online/#contact",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-  ];
+  const paths = ["", "/pricings", ...servicePages.map(({ slug }) => `/services/${slug}`)];
+  return paths.map((path) => ({ url: siteUrl + path }));
 }

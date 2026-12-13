@@ -6,28 +6,12 @@ type BrandLogoProps = {
 };
 
 export function BrandLogo({ compact = false }: BrandLogoProps) {
+  const size = compact ? 28 : 32;
+
   return (
-    <div
-      className={
-        compact
-          ? "flex items-center gap-8 sm:gap-4"
-          : "flex items-center gap-2.5 sm:gap-3"
-      }
-    >
-      <Image
-        src={logoMark}
-        alt="Nova Sync logo mark"
-        className={compact ? "h-8 w-auto" : "h-8 w-auto sm:h-10"}
-      />
-      <span
-        className={
-          compact
-            ? "font-headline text-lg font-extrabold tracking-tight text-white sm:text-xl"
-            : "font-headline text-lg font-extrabold tracking-tight text-white sm:text-xl lg:text-2xl"
-        }
-      >
-        Nova Sync
-      </span>
-    </div>
+    <span className="flex items-center gap-2.5">
+      <Image src={logoMark} alt="" width={size} height={size} unoptimized />
+      Nova Sync
+    </span>
   );
 }

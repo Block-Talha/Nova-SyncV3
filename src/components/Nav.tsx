@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { DemoContactPopup } from "@/components/DemoContactPopup";
 import { navLinks } from "@/lib/site-content";
 
@@ -33,7 +34,7 @@ export function Nav() {
             href="/"
             className="font-headline text-2xl font-black italic tracking-tighter text-white"
           >
-            Nova Sync
+            <BrandLogo />
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">

@@ -5,6 +5,7 @@ import { MaterialIcon } from "@/components/MaterialIcon";
 import { emptyCart, formatPrice, price, quoteDraft, updateCart, type CartAction, type Estimate } from "@/lib/estimate";
 import { billingLabel, categories, isCountable, serviceDescription, type Service } from "@/lib/service-catalog";
 import { businessWhatsApp } from "@/lib/site-content";
+import { trackQuoteEvent } from "@/lib/analytics";
 
 type CartDispatch = Dispatch<CartAction>;
 type Surface = "sheet" | "brief";
@@ -123,6 +124,7 @@ function Summary({ result, dispatch, mobile, onQuote }: {
 export function ServiceCalculator() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [cart, dispatch] = useReducer(updateCart, emptyCart);
+  const started = useRef(false);
   const [surface, setSurface] = useState<Surface | null>(null);
   const [showDraft, setShowDraft] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -153,6 +155,14 @@ export function ServiceCalculator() {
     tabs.current[next]?.focus();
   }
 
+  function updateSelection(action: CartAction) {
+    dispatch(action);
+    if (action.type === "select" && !started.current) {
+      started.current = true;
+      trackQuoteEvent("calculator_start");
+    }
+  }
+
   function openWhatsApp() {
     if (!result.lines.length) return;
     const url = new URL(businessWhatsApp);
@@ -160,6 +170,7 @@ export function ServiceCalculator() {
     // Keep the itemized query out of site-wide outbound-link click tracking.
     window.open(url.href, "_blank", "noopener,noreferrer");
     setShowDraft(true);
+    trackQuoteEvent("whatsapp_quote_click");
   }
 
   function close() {
@@ -189,7 +200,7 @@ export function ServiceCalculator() {
                 <span className="shrink-0 text-body-sm text-on-surface-variant">{category.services.filter(s => cart.selections.has(s.id)).length} selected</span>
               </div>
               <ul className="space-y-3 lg:space-y-4">{category.services.map(service => (
-                <ServiceRow key={service.id} service={service} quantity={cart.selections.get(service.id) ?? 0} dispatch={dispatch} />
+                <ServiceRow key={service.id} service={service} quantity={cart.selections.get(service.id) ?? 0} dispatch={updateSelection} />
               ))}</ul>
             </>}
           </section>

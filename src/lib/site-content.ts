@@ -1,6 +1,6 @@
 export const heroImage = {
   src: "https://images.pexels.com/photos/34079362/pexels-photo-34079362.jpeg?cs=srgb&dl=pexels-thevisionaryvows-34079362.jpg&fm=jpg",
-  alt: "Elegant geometric light installation at night.",
+  alt: "Illuminated cube chandeliers suspended from a ceiling.",
 };
 
 export const showPricing = process.env.NEXT_PUBLIC_SHOW_PRICING === "true";
@@ -8,11 +8,13 @@ export const showPricing = process.env.NEXT_PUBLIC_SHOW_PRICING === "true";
 export const navLinks = [
   { href: "/#partnership", label: "Solutions" },
   { href: "/#pricing", label: "Services" },
-  { href: "/#solutions", label: "Case Studies" },
-  { href: "/calculator", label: "Pricings" },
+  { href: "/#solutions", label: "Industries" },
+  { href: "/pricings", label: "Pricing" },
 ] as const;
 
-export const businessWhatsApp = "https://wa.me/923105939786";
+export const businessEmail = "novasyncs.services@gmail.com";
+export const businessPhone = "+923105939786";
+export const businessWhatsApp = `https://wa.me/${businessPhone.slice(1)}`;
 
 export const goalMetrics = [
   {

@@ -2,7 +2,7 @@ const sectorImages = {
   clinics:
     "https://images.pexels.com/photos/31844508/pexels-photo-31844508.jpeg?cs=srgb&dl=pexels-drharorswellness-31844508.jpg&fm=jpg",
   wedding:
-    "https://unsplash.com/photos/iXTkKQyVqbM/download?force=true",
+    "https://images.unsplash.com/photo-1712314947761-a8d718bd8c32?auto=format&fit=crop&w=960&q=80",
   restaurants:
     "https://images.pexels.com/photos/26626728/pexels-photo-26626728.jpeg?cs=srgb&dl=pexels-duartefotografia-26626728.jpg&fm=jpg",
 };
@@ -19,12 +19,12 @@ export function TargetedSectors() {
             Precision Targeting
           </span>
           <h2 className="font-headline-lg text-on-surface">
-            Targeted Sectors
+            Industries
           </h2>
         </div>
         <p className="max-w-md font-body-lg text-on-surface-variant">
-          We tailor our growth algorithms to each industry, focusing on
-          premium service providers.
+          From clinic appointments to venue tours, each business needs a
+          different way to turn enquiries into bookings.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export function TargetedSectors() {
         >
           <img
             src={sectorImages.clinics}
-            alt="Reception area in a modern private medical clinic."
+            alt="Clinic reception desk with blue and yellow waiting room seats."
             className="absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-luminosity transition-opacity duration-500 group-hover:opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/80 to-transparent" />
@@ -78,7 +78,7 @@ export function TargetedSectors() {
         >
           <img
             src={sectorImages.wedding}
-            alt="An elegant modern luxury wedding venue set up for a night reception."
+            alt="Wedding reception tables beneath chandeliers in a ballroom."
             className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity transition-opacity duration-500 group-hover:opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent" />
@@ -113,7 +113,7 @@ export function TargetedSectors() {
         >
           <img
             src={sectorImages.restaurants}
-            alt="A dark, moody, luxurious modern restaurant interior."
+            alt="Dining tables and a softly lit restaurant bar."
             className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity transition-opacity duration-500 group-hover:opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent" />
@@ -147,9 +147,6 @@ export function TargetedSectors() {
               </p>
             </div>
           </div>
-          <span className="material-symbols-outlined relative z-10 shrink-0 text-on-surface-variant transition-transform group-hover:translate-x-2">
-            arrow_forward
-          </span>
         </div>
       </div>
     </section>

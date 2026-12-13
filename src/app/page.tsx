@@ -5,6 +5,13 @@ import { Nav } from "@/components/Nav";
 import { Services } from "@/components/Services";
 import { TargetedSectors } from "@/components/TargetedSectors";
 import { Team } from "@/components/Team";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "/",
+  "Digital Marketing Agency in Pakistan",
+  "Attract enquiries with Meta Ads, Google Ads and local SEO. Explore Nova Sync’s services for businesses in Pakistan and abroad and compare fees in PKR.",
+);
 
 export default function Home() {
   return (

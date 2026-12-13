@@ -1,6 +1,6 @@
 "use client";
 
-import { businessWhatsApp } from "@/lib/site-content";
+import { businessEmail, businessPhone, businessWhatsApp } from "@/lib/site-content";
 
 type DemoContactPopupProps = {
   isOpen: boolean;
@@ -36,7 +36,7 @@ export function DemoContactPopup({ isOpen, onClose }: DemoContactPopupProps) {
 
         <div className="space-y-3">
           <a
-            href="tel:+923105939786"
+            href={`tel:${businessPhone}`}
             className="block rounded-xl bg-primary-container px-4 py-3 text-center font-headline text-sm font-bold text-on-primary-container transition-all hover:shadow-[0_0_20px_rgba(202,253,0,0.35)]"
           >
              Phone Call
@@ -50,7 +50,7 @@ export function DemoContactPopup({ isOpen, onClose }: DemoContactPopupProps) {
              WhatsApp
           </a>
           <a
-            href="mailto:novasyncs.services@gmail.com"
+            href={`mailto:${businessEmail}`}
             className="block rounded-xl border border-outline-variant/30 px-4 py-3 text-center font-headline text-sm font-bold text-white transition-all hover:bg-white hover:text-black"
           >
              Gmail

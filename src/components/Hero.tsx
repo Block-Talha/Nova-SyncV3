@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { DemoContactPopup } from "@/components/DemoContactPopup";
 import { heroImage } from "@/lib/site-content";
@@ -23,17 +24,17 @@ export function Hero() {
             </div>
 
             <h1 className="font-display-xl text-4xl font-extrabold leading-tight text-on-surface sm:text-5xl lg:text-6xl">
-              Marketing Systems
-              <br />
-              <span className="text-primary-container">
-                for Multi Sector Growth
-              </span>
+              Digital Marketing{" "}
+              <span className="block text-primary-container">Agency in Pakistan</span>
             </h1>
 
             <p className="max-w-xl font-body-lg text-base text-on-surface-variant sm:text-lg">
-              Nova Sync helps clinics, gyms, restaurants, real estate teams,
-              wedding venues, salons, and service brands grow with performance
-              ads, SEO, websites, automation, and reporting tied to revenue.
+              Nova Sync helps service businesses in Pakistan and abroad attract
+              enquiries through Meta Ads, Google Ads and local SEO, then follow
+              up through WhatsApp.{" "}
+              <Link href="/#pricing" className="underline underline-offset-4 hover:text-primary-fixed">
+                Explore our services
+              </Link>
             </p>
 
             <div className="flex flex-col gap-4 pt-4 sm:flex-row sm:flex-wrap">
@@ -44,16 +45,15 @@ export function Hero() {
               >
                 Ignite Growth
               </button>
-              <button
-                type="button"
-                onClick={() => setIsDemoPopupOpen(true)}
+              <Link
+                href="/pricings"
                 className="group flex w-full items-center justify-center gap-2 rounded-DEFAULT border border-outline-variant bg-transparent px-8 py-4 font-title-md text-on-surface transition-all duration-300 hover:border-primary-fixed hover:text-primary-container active:scale-95 sm:w-auto"
               >
                 <span className="material-symbols-outlined text-xl group-hover:text-primary-container">
-                  play_circle
+                  calculate
                 </span>
-                View Demo
-              </button>
+                View pricing
+              </Link>
             </div>
           </div>
 
@@ -76,10 +76,10 @@ export function Hero() {
                 </div>
                 <div>
                   <p className="font-label-xs uppercase text-on-surface-variant">
-                    Average ROI
+                    Meta Ads
                   </p>
                   <p className="font-title-md text-sm text-primary-container sm:text-base">
-                    230%
+                    Facebook &amp; Instagram
                   </p>
                 </div>
               </div>
@@ -95,10 +95,10 @@ export function Hero() {
                 </div>
                 <div>
                   <p className="font-label-xs uppercase text-on-surface-variant">
-                    Active Agencies
+                    Follow up
                   </p>
                   <p className="font-title-md text-sm text-on-surface sm:text-base">
-                    16K+
+                    WhatsApp
                   </p>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export function Hero() {
               <div
                 className="absolute inset-x-8 bottom-20 top-28 flex items-end gap-3 sm:inset-x-14 sm:bottom-24 sm:top-32 sm:gap-4 md:right-20 lg:bottom-28 lg:left-20 lg:right-28 lg:top-36 xl:right-32"
                 role="img"
-                aria-label="Campaign performance chart"
+                aria-label="Illustrative campaign chart"
               >
                 <div className="h-1/4 w-full rounded-t-sm bg-primary-container/25 transition-colors hover:bg-primary-container/40" />
                 <div className="h-2/4 w-full rounded-t-sm bg-primary-container/35 transition-colors hover:bg-primary-container/50" />
