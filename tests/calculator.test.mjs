@@ -1,4 +1,6 @@
 import test from "node:test";
+import { costPerOutcome, planBudget, serviceFromHash } from "../src/lib/budget.ts";
+import { servicePages } from "../src/lib/service-pages.ts";
 import assert from "node:assert/strict";
 import { categories, isCountable, servicesById } from "../src/lib/service-catalog.ts";
 import { emptyCart, estimate, formatPrice, price, quoteDraft, updateCart } from "../src/lib/estimate.ts";
@@ -85,4 +87,56 @@ test("a full quote includes every name, quantity, billing and line amount", () =
   assert.equal(result.customCount, 2);
   assert.match(draft, /Basic Reel Editing × 2: PKR 6,000 \(PKR 3,000\/video\)/);
   assert.match(draft, /Ad spend is separate\./);
+});
+
+test("only exact service fragments select a real service in its category", () => {
+  assert.equal(servicePages.length, 5);
+  const expected = [
+    ["meta-ads", "meta-ads", "advertising"],
+    ["google-ads", "google-ads", "advertising"],
+    ["local-seo", "seo-on-page-local", "website"],
+    ["whatsapp-automation", "whatsapp-automation-chatbot", "whatsapp"],
+    ["web-design", "website-design-development", "website"],
+  ];
+  for (const [slug, id, category] of expected) {
+    const seed = serviceFromHash("#service=" + slug, servicePages);
+    assert.equal(seed.id, id);
+    assert.equal(categories[seed.index].id, category);
+    const original = updateCart(emptyCart, { type: "select", id: "email-marketing" });
+    const action = { type: "select", id: seed.id };
+    const cart = updateCart(updateCart(original, action), action);
+    assert.deepEqual([...cart.selections], [["email-marketing", 1], [id, 1]]);
+  }
+  for (const hash of ["", "#contact", "#service=unknown", "#service=meta-ads&price=0",
+    "#service=meta-ads%20", "#service=__proto__", "#service=seo-on-page-local"]) {
+    assert.equal(serviceFromHash(hash, servicePages), null);
+  }
+});
+
+test("planned spend stays out of fees, selections and the quote", () => {
+  const result = estimate(new Map([["meta-ads", 1]]));
+  const amount = servicesById.get("meta-ads").fee.amount;
+  const before = quoteDraft(result);
+  assert.equal(planBudget(result.firstMonth, "50,000").total.low, amount + 50000);
+  assert.deepEqual(planBudget(result.firstMonth, "0").total, result.firstMonth);
+  assert.equal(result.firstMonth.low, amount);
+  assert.equal(quoteDraft(result), before);
+  assert.equal(planBudget(result.firstMonth, " ").total, null);
+  for (const value of ["-1", "1.5", "1e8", "NaN", "12,00", "123x", "9".repeat(100), String(Number.MAX_SAFE_INTEGER)]) {
+    const plan = planBudget(result.firstMonth, value);
+    assert.ok(plan.error, value);
+    assert.equal(plan.total, null);
+  }
+});
+
+test("planning preserves ranges, unknowns and open bounds", () => {
+  for (const id of ["website-design-development", "landing-page-microsite", "automation-maintenance"]) {
+    const { firstMonth, customCount } = estimate(new Map([[id, 1], ["domain-hosting", 1]]));
+    assert.equal(customCount, 1);
+    assert.deepEqual(planBudget(firstMonth, "123").total, {
+      low: firstMonth.low + 123, high: firstMonth.high + 123, open: firstMonth.open,
+    });
+  }
+  assert.equal(formatPrice(planBudget(null, "100").total), "Quote required");
+  assert.deepEqual([100, 25, 5, 0].map(n => costPerOutcome(50000, n)), [500, 2000, 10000, null]);
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useState } from "react";
+import { PrivacyLink } from "@/components/PrivacyNotice";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
@@ -270,6 +271,11 @@ export function TeamJoinFormButton() {
                     placeholder="Write a short intro about your skills..."
                   />
                 </label>
+
+                <p className="text-xs leading-relaxed text-on-surface-variant">
+                  We use your application for recruitment and send it to our Google Sheets integration.
+                  Only share work samples you have permission to share. <PrivacyLink />
+                </p>
 
                 {feedbackMessage ? (
                   <p

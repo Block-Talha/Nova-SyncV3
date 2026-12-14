@@ -1,6 +1,7 @@
 "use client";
 
 import { businessEmail, businessPhone, businessWhatsApp } from "@/lib/site-content";
+import { PrivacyLink } from "@/components/PrivacyNotice";
 
 type DemoContactPopupProps = {
   isOpen: boolean;
@@ -18,7 +19,7 @@ export function DemoContactPopup({ isOpen, onClose }: DemoContactPopupProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-sm rounded-2xl border border-outline-variant/20 bg-surface-container-highest p-5 shadow-2xl sm:p-6"
+        className="max-h-[95dvh] w-full max-w-sm overflow-y-auto rounded-2xl border border-outline-variant/20 bg-surface-container-highest p-5 shadow-2xl sm:p-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -56,6 +57,9 @@ export function DemoContactPopup({ isOpen, onClose }: DemoContactPopupProps) {
              Gmail
           </a>
         </div>
+        <p className="mt-4 text-xs leading-relaxed text-on-surface-variant">
+          We use your details to respond to your enquiry and arrange your demo. <PrivacyLink />
+        </p>
       </div>
     </div>
   );

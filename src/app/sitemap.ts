@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
+import { publicPaths } from "@/lib/public-paths";
 import { siteUrl } from "@/lib/seo";
-import { servicePages } from "@/lib/service-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/pricings", ...servicePages.map(({ slug }) => `/services/${slug}`)];
-  return paths.map((path) => ({ url: siteUrl + path }));
+  return publicPaths.map((path) => ({ url: path === "/" ? siteUrl : siteUrl + path }));
 }

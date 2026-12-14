@@ -108,14 +108,13 @@ export function Team() {
     >
       <div className="mb-stack-lg text-center">
         <span className="mb-4 block font-label-xs uppercase tracking-[0.3em] text-primary-container">
-          Our Experts
+          Our team
         </span>
         <h2 className="font-headline-lg text-on-surface">
-          Professional Creative Team
+          Meet Nova Sync
         </h2>
         <p className="mx-auto mt-4 max-w-2xl font-body-lg text-on-surface-variant">
-          The minds behind the magic. Our team blends technical mastery with
-          artistic vision.
+          Meet the people who coordinate marketing, website projects and client enquiries.
         </p>
       </div>
 

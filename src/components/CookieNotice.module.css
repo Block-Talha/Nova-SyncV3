@@ -1,0 +1,67 @@
+.card {
+  --gap: clamp(12px, 2vw, 24px);
+  position: fixed;
+  z-index: 45;
+  right: max(var(--gap), env(safe-area-inset-right));
+  bottom: calc(var(--gap) + env(safe-area-inset-bottom));
+  width: min(410px, 100% - 2 * var(--gap) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-height: calc(100dvh - 6rem - var(--gap) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid #393a3d;
+  border-radius: 18px;
+  background: #101012;
+  color: #fff;
+  box-shadow: 0 12px 44px #0008;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: transform 220ms ease-in, opacity 200ms ease-in, visibility 0s 220ms;
+}
+.card[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: transform 380ms cubic-bezier(.2,.85,.25,1), opacity 260ms ease-out;
+}
+.heading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 800 18px/1.35 var(--font-plus-jakarta-sans), sans-serif;
+  letter-spacing: -.03em;
+}
+.heading svg, .card a { color: #c3f400; }
+.card a { text-decoration: underline; text-underline-offset: 3px; }
+.card p { color: #c7c7cf; font-size: 14px; line-height: 1.55; margin-top: 10px; }
+.close { margin: -8px -8px -8px auto; width: 44px; height: 44px; font-size: 24px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.actions button {
+  border: 1px solid #67676d;
+  border-radius: 10px;
+  min-height: 46px;
+  padding: 9px 6px;
+  color: #fff;
+  background: #1c1c1f;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.actions button:hover { color: #c3f400; border-color: currentColor; }
+.card:focus-visible, .card :focus-visible { outline: 2px solid #c3f400; outline-offset: 3px; }
+/* Leave the mobile estimate bar accessible while a choice is pending. */
+@media (max-width: 1023px) {
+  :global(body:has(main.calc)) .card {
+    --bar-offset: calc(var(--gap) + var(--estimate-height, 6rem + env(safe-area-inset-bottom)));
+    bottom: var(--bar-offset);
+    max-height: calc(100dvh - 6rem - var(--bar-offset));
+  }
+}
+@media (max-width: 359px) {
+  .actions { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card[data-open="true"] { transition: none; transform: none; }
+}

@@ -50,13 +50,13 @@ export function Services() {
   return (
       <section
         id="pricing"
-        className="relative mx-auto max-w-container-max border-t border-outline-variant/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-gutter lg:py-section-padding"
+        className="relative scroll-mt-20 mx-auto max-w-container-max border-t border-outline-variant/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-gutter lg:py-section-padding"
       >
         <div className="pointer-events-none absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-primary-fixed/5 to-transparent" />
 
         <div className="relative z-10 mb-stack-lg text-center">
           <span className="mb-4 block font-label-xs uppercase tracking-[0.3em] text-primary-container">
-            The Arsenal
+            Service options
           </span>
           <h2 className="font-headline-lg text-on-surface">
             Digital Marketing Services

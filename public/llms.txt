@@ -1,21 +1,23 @@
 # Nova Sync Services
 
-> Nova Sync is a digital marketing agency in Pakistan serving local and international businesses. It helps service businesses attract enquiries through paid ads and local search, follow up on WhatsApp and turn enquiries into bookings.
+> Nova Sync helps service businesses attract enquiries, compare marketing costs and turn enquiries into bookings. Published prices are in PKR.
 
-Nova Sync manages Meta Ads on Facebook and Instagram, Google Ads and TikTok Ads. Businesses can also request social media management, ad creative design, video editing and brand identity design.
+## Planning and pricing
 
-For local lead generation, Nova Sync offers website development, landing page design, on-page and local SEO, and Google Business Profile setup. Its follow-up services include WhatsApp Business automation, chatbots, CRM integration and online booking systems.
+- [Digital marketing cost calculator](https://www.novasyncservices.online/pricings) shows one-time fees, ongoing monthly fees and a first-month estimate. Optional media spend stays separate from the agency quote.
+- [Digital marketing FAQs](https://www.novasyncservices.online/faqs) explain ad budgets, approvals, revisions and account ownership.
 
-## Pricing and quotes
+## Services
 
-- [Digital marketing cost calculator in Pakistan](https://www.novasyncservices.online/calculator): Compare agency fees in Pakistani rupees (PKR), including monthly Meta Ads and Google Ads management fees. Select services to see one-time costs, monthly fees and the first-month estimate. Ad spend is separate. Request a quote on WhatsApp for the selected services.
-
-## Services and industries
-
-- [Marketing services](https://www.novasyncservices.online/#pricing): Browse advertising, website and SEO services, WhatsApp automation, branding and business operations.
-- [Industries served](https://www.novasyncservices.online/#solutions): Explore marketing for private clinics, gyms, wedding venues, coaching institutes and restaurants, plus real estate lead generation for property developers.
+- [Meta Ads management](https://www.novasyncservices.online/services/meta-ads) covers Facebook and Instagram advertising and an example gym trial enquiry.
+- [Google Ads management](https://www.novasyncservices.online/services/google-ads) explains search intent, click costs and confirmed bookings.
+- [Local SEO](https://www.novasyncservices.online/services/local-seo) compares Google Business Profile setup with ongoing website work.
+- [WhatsApp automation](https://www.novasyncservices.online/services/whatsapp-automation) explains how a chatbot can hand a booking request to staff.
+- [Website design](https://www.novasyncservices.online/services/web-design) compares a campaign landing page with a full website.
 
 ## Agency
 
-- [Nova Sync Services](https://www.novasyncservices.online/): Official agency website and consultation options.
-- [Meet the team](https://www.novasyncservices.online/#team): Team members and their roles.
+- [Nova Sync Services](https://www.novasyncservices.online/) introduces the agency and its approach to qualified enquiries.
+- [Industries](https://www.novasyncservices.online/#solutions) includes examples for clinics, gyms, venues, coaching institutes, restaurants and property businesses.
+- [Meet the team](https://www.novasyncservices.online/#team) lists team members and roles.
+- [Privacy policy](https://www.novasyncservices.online/privacy-policy) describes enquiries, applications, cookie choices and privacy requests.

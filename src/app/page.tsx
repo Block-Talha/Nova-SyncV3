@@ -10,8 +10,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "/",
-  "Digital Marketing Agency in Pakistan",
-  "Attract enquiries with Meta Ads, Google Ads and local SEO. Explore Nova Sync’s services for businesses in Pakistan and abroad and compare fees in PKR.",
+  "Digital Marketing Agency for Service Businesses",
+  "Reach potential customers through Google, Facebook and Instagram. Compare agency fees, plan your website and follow up on enquiries with WhatsApp.",
 );
 
 export default function Home() {

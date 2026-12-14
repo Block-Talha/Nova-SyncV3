@@ -1,14 +1,13 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
-import Script from "next/script";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
+import { EstimateSession } from "@/components/EstimateSession";
 import { JsonLd } from "@/components/JsonLd";
 import { IntroBootstrap } from "@/components/NovaSyncIntro";
-import { organizationId, siteName, siteUrl } from "@/lib/seo";
-import { businessEmail, businessPhone } from "@/lib/site-content";
+import { publicPaths } from "@/lib/public-paths";
+import { organizationId, siteName, siteUrl, socialPreview } from "@/lib/seo";
+import { businessEmail, businessPhone, businessProfiles } from "@/lib/site-content";
 import "./globals.css";
-
-const googleAnalyticsId = "G-91GYL6RMV0";
 
 // Google Search Console setup:
 // 1) Add your token in .env as GOOGLE_SITE_VERIFICATION=your_token
@@ -25,6 +24,7 @@ const siteGraph = [
     logo: `${siteUrl}/android-chrome-512x512.png`,
     email: businessEmail,
     telephone: businessPhone,
+    sameAs: Object.values(businessProfiles),
   },
   {
     "@type": "WebSite",
@@ -50,6 +50,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  ...socialPreview,
   title: {
     default: siteName,
     template: "%s | Nova Sync Services",
@@ -98,19 +99,19 @@ export default function RootLayout({
       className={`dark ${plusJakartaSans.variable} ${manrope.variable}`}
     >
       <head>
+        {/* The consent controller activates this once in the isolated analytics document. */}
+        <template
+          id="google-tag"
+          dangerouslySetInnerHTML={{ __html: `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWLZQ6KB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>` }}
+        />
         <IntroBootstrap />
       </head>
       <body className="min-h-screen bg-background font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="beforeInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${googleAnalyticsId}');`}
-        </Script>
         <JsonLd data={{ "@graph": siteGraph }} />
         <div
           className="pointer-events-none fixed inset-0 z-0"
@@ -119,8 +120,9 @@ gtag('config', '${googleAnalyticsId}');`}
           <div className="absolute left-1/4 top-0 h-[800px] w-[800px] -translate-y-1/2 rounded-full bg-primary-fixed/5 blur-[120px] mix-blend-screen" />
           <div className="absolute bottom-0 right-1/4 h-[600px] w-[600px] translate-y-1/2 rounded-full bg-primary-fixed/5 blur-[100px] mix-blend-screen" />
         </div>
-        {children}
-        <Analytics />
+        <AnalyticsConsent paths={publicPaths}>
+          <EstimateSession>{children}</EstimateSession>
+        </AnalyticsConsent>
       </body>
     </html>
   );

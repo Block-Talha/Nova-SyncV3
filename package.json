@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:seo": "node --experimental-strip-types --test tests/seo.test.mjs",
     "test:calculator": "node --experimental-strip-types --test tests/calculator.test.mjs"
   },
   "dependencies": {

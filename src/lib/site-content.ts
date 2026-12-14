@@ -1,8 +1,3 @@
-export const heroImage = {
-  src: "https://images.pexels.com/photos/34079362/pexels-photo-34079362.jpeg?cs=srgb&dl=pexels-thevisionaryvows-34079362.jpg&fm=jpg",
-  alt: "Illuminated cube chandeliers suspended from a ceiling.",
-};
-
 export const showPricing = process.env.NEXT_PUBLIC_SHOW_PRICING === "true";
 
 export const navLinks = [
@@ -11,6 +6,11 @@ export const navLinks = [
   { href: "/#solutions", label: "Industries" },
   { href: "/pricings", label: "Pricing" },
 ] as const;
+
+export const businessProfiles = {
+  instagram: "https://www.instagram.com/nvs.services",
+  facebook: "https://www.facebook.com/novasync.services/",
+} as const;
 
 export const businessEmail = "novasyncs.services@gmail.com";
 export const businessPhone = "+923105939786";

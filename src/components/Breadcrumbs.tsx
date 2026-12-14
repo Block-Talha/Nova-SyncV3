@@ -10,6 +10,7 @@ export function Breadcrumbs({ name, path }: { name: string; path: string }) {
       <span aria-current="page">{name}</span>
       <JsonLd data={{
         "@type": "BreadcrumbList",
+        "@id": siteUrl + path + "#breadcrumbs",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
           { "@type": "ListItem", position: 2, name, item: siteUrl + path },

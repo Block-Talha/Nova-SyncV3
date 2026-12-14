@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { costPerOutcome, exampleMediaSpend } from "@/lib/budget";
 import { formatPrice, price } from "@/lib/estimate";
 import { pageMetadata } from "@/lib/seo";
 import { categories } from "@/lib/service-catalog";
@@ -11,23 +12,24 @@ import "./calculator.css";
 
 export const metadata = pageMetadata(
   "/pricings",
-  "Digital Marketing Pricing Calculator Pakistan (PKR)",
-  "Compare monthly agency fees and one time costs in Pakistan. Estimate your first month in PKR, budget for ad spend and request a WhatsApp quote.",
+  "Digital Marketing Cost Calculator",
+  "Select services to compare setup fees and monthly management. See your first-month estimate, see which costs are separate and request an itemised quote.",
 );
 
 function FeeGuide() {
   const meta = catalogService("meta-ads");
-  const mediaBudget = 50000;
+  const mediaBudget = exampleMediaSpend;
   const heading = "font-headline text-xl font-bold text-on-surface sm:text-2xl";
 
   return (
     <section className="mt-14 space-y-8 border-t border-outline-variant/50 pt-10 leading-relaxed text-on-surface-variant">
       <div>
-        <h2 className={heading}>How much does digital marketing cost in Pakistan?</h2>
+        <h2 className={heading}>How much does digital marketing cost?</h2>
         <p className="mt-3">
           Nova Sync charges {formatPrice(price(meta.fee))} per month for Meta Ads
           management and {formatPrice(price(catalogService("google-ads").fee))} per month for Google Ads.
           Compare all our fees by service below.
+          {" "}<Link className="underline underline-offset-4 hover:text-primary-fixed" href="/faqs">Read our pricing and payment FAQs</Link>.
         </p>
       </div>
       <div className="divide-y divide-outline-variant/40 rounded-xl border border-outline-variant/40 bg-surface-container-low px-5 sm:px-8">
@@ -81,6 +83,39 @@ function FeeGuide() {
           </p>
         </div>
       </div>
+      <section id="booking-cost" className="scroll-mt-28">
+        <h2 className={heading}>How much does each confirmed booking cost?</h2>
+        <p className="mt-3 max-w-3xl">
+          Divide media spend by the number of confirmed bookings from the same campaign and period.
+          In this fictional month, PKR {mediaBudget.toLocaleString("en-US")} in ads produced the following results.
+          Count each qualified person once, even if they send several messages.
+        </p>
+        <table className="mt-5 w-full max-w-3xl text-left text-sm sm:text-base">
+          <caption className="sr-only">Illustrative media costs before agency fees</caption>
+          <thead className="text-on-surface">
+            <tr><th scope="col">Outcome</th><th scope="col" className="p-2 text-right">Count</th><th scope="col" className="text-right">Media cost per outcome</th></tr>
+          </thead>
+          <tbody>
+            {([["Messages", 100], ["Qualified enquiries", 25], ["Confirmed bookings", 5]] as const).map(([label, count]) => {
+              const cost = costPerOutcome(mediaBudget, count);
+              return (
+                <tr key={label} className="border-t border-outline-variant/40">
+                  <th scope="row" className="py-3 font-normal">{label}</th>
+                  <td className="p-2 text-right">{count}</td>
+                  <td className="text-right font-bold text-primary-fixed">
+                    {cost === null ? "Unavailable" : "PKR " + cost.toLocaleString("en-US")}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="mt-4 max-w-3xl">
+          With zero bookings, a cost per booking cannot be calculated.
+          {" "}<Link href="/services/google-ads" className="underline underline-offset-4 hover:text-primary-fixed">Compare search campaigns</Link>
+          {" "}using the same definition of a booking.
+        </p>
+      </section>
     </section>
   );
 }
@@ -98,13 +133,13 @@ export default function CalculatorPage() {
             <span className="hidden lg:inline">Transparent Agency Pricing</span>
           </p>
           <h1 className="mt-4 font-headline text-[32px] font-extrabold leading-9 tracking-[-0.03em] lg:mt-6 lg:text-headline-lg">
-            Digital marketing cost calculator <span className="text-primary-fixed">for Pakistan</span>
+            Estimate your <span className="text-primary-fixed">digital marketing costs</span>
           </h1>
           <p className="mt-2 max-w-[300px] text-body-sm text-on-surface-variant lg:mt-4 lg:max-w-none lg:text-body-lg">
-            Select services to estimate your first month in PKR. Ad spend is separate.
+            Select services to compare setup and monthly fees in PKR. Plan ad spend separately in your estimate.
           </p>
         </div>
-        <ServiceCalculator />
+        <ServiceCalculator services={servicePages.map(({ slug, catalogId }) => ({ slug, catalogId }))} />
         <FeeGuide />
       </main>
       <Footer />
