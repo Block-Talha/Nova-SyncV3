@@ -13,18 +13,18 @@ export function Hero() {
           <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant/30 bg-surface-container/50 px-4 py-2 backdrop-blur-md">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary-fixed" />
             <span className="font-label-xs uppercase tracking-[0.2em] text-on-surface">
-              Multi Sector Agency
+              Multi Sector Solutions
             </span>
           </div>
 
           <h1 className="font-display-xl text-4xl font-extrabold leading-tight text-on-surface sm:text-5xl lg:text-6xl">
-            Digital marketing{" "}
-            <span className="block text-primary-container">for service businesses</span>
+            Digital Marketing{" "}
+            <span className="block text-primary-container">That Scales Your Brand</span>
           </h1>
 
           <p className="max-w-xl font-body-lg text-base text-on-surface-variant sm:text-lg">
-            Nova Sync helps service businesses attract enquiries through Google, Facebook and Instagram.
-            We build websites and WhatsApp follow-ups that help your team turn those enquiries into bookings.
+            Whether you sell products or offer services, Nova Sync helps you reach customers on Google, Facebook and Instagram.
+            We build websites and WhatsApp follow-ups that help your team turn enquiries into sales and bookings.
           </p>
 
           <div className="flex flex-col gap-4 pt-4 sm:flex-row sm:flex-wrap">
@@ -76,7 +76,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="animate-bounce-slow-reverse absolute bottom-4 right-3 flex items-center gap-3 rounded-lg border border-outline-variant/30 bg-surface-dim/80 p-4 shadow-2xl backdrop-blur-xl sm:bottom-12 sm:right-4 sm:gap-4 sm:p-6 lg:bottom-3 lg:right-5 xl:bottom-4 xl:right-6">
+            <div className="animate-bounce-slow-reverse absolute bottom-4 right-3 flex items-center gap-3 rounded-lg border border-outline-variant/30 bg-surface-dim/80 p-4 shadow-2xl backdrop-blur-xl sm:right-4 sm:gap-4 sm:p-6 lg:bottom-3 lg:right-5 xl:bottom-4 xl:right-6">
               <div className="rounded-full bg-primary-container/20 p-2 sm:p-3">
                 <span
                   className="material-symbols-outlined text-lg text-primary-container sm:text-2xl"
@@ -96,7 +96,7 @@ export function Hero() {
             </div>
 
             <div
-              className="absolute inset-x-8 bottom-20 top-28 flex items-end gap-3 sm:inset-x-14 sm:bottom-24 sm:top-32 sm:gap-4 md:right-20 lg:bottom-28 lg:left-20 lg:right-28 lg:top-36 xl:right-32"
+              className="absolute inset-x-8 bottom-28 top-28 flex items-end gap-3 sm:inset-x-14 sm:bottom-36 sm:top-40 sm:gap-4 md:right-20 lg:left-20 lg:right-28 lg:top-36 xl:right-32"
               role="img"
               aria-label="Illustrative campaign chart"
             >

@@ -65,7 +65,7 @@ export function Footer() {
             <BrandLogo compact />
           </div>
           <p className="max-w-xs text-sm text-zinc-500">
-            Digital marketing, websites and WhatsApp automation for service businesses.
+            Digital marketing, websites and WhatsApp automation for businesses across industries.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {socialLinks.map(({ label, href, Icon }) => href ? (

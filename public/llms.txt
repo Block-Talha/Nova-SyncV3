@@ -1,6 +1,6 @@
 # Nova Sync Services
 
-> Nova Sync helps service businesses attract enquiries, compare marketing costs and turn enquiries into bookings. Published prices are in PKR.
+> Nova Sync helps businesses across industries attract enquiries, compare marketing costs and turn enquiries into sales and bookings. Published prices are in PKR.
 
 ## Planning and pricing
 

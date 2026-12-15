@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "/",
-  "Digital Marketing Agency for Service Businesses",
+  "Digital Marketing That Scales Your Brand",
   "Reach potential customers through Google, Facebook and Instagram. Compare agency fees, plan your website and follow up on enquiries with WhatsApp.",
 );
 
