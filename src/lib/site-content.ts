@@ -13,7 +13,7 @@ export const businessProfiles = {
 } as const;
 
 export const businessEmail = "novasyncs.services@gmail.com";
-export const businessPhone = "+923105939786";
+export const businessPhone = "+923283696394";
 export const businessWhatsApp = `https://wa.me/${businessPhone.slice(1)}`;
 
 export const goalMetrics = [
