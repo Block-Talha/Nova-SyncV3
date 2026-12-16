@@ -102,7 +102,7 @@ export default function RootLayout({
         {/* The consent controller activates this once in the isolated analytics document. */}
         <template
           id="google-tag"
-          dangerouslySetInnerHTML={{ __html: `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ3HR2DS"></script>
+          dangerouslySetInnerHTML={{ __html: `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KX8XDGT7"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
